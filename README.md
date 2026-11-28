@@ -1,93 +1,189 @@
 
-# Day 01 – Introduction to Virtualization and UTM Installation
+# Snort-Based Intrusion Detection System (IDS)
 
-## Daily Objective
-Today, I started setting up my cybersecurity practice environment. The main goal was to understand virtualization, learn how virtual machines work, and install UTM on my MacBook so that I can use it for upcoming practical exercises.
+## Project Overview
 
-## What I Learned
+This project focuses on building a simple Network Intrusion Detection System (IDS) using Snort in a controlled virtual cybersecurity lab.
 
-Before starting with the practical setup, I explored the concept of virtualization and why it is important in cybersecurity.
+The main objective is to monitor network traffic, identify suspicious activities and generate alerts whenever potentially malicious traffic is detected.
 
-Virtualization allows us to run multiple operating systems on a single physical computer without having to install them directly on the main system.
+For implementation, Kali Linux is used as the attacker machine, while Metasploitable 2 acts as the vulnerable target machine. Snort monitors the network traffic using custom rules to detect activities such as port scanning and selected suspicious attack attempts.
 
-A virtual machine (VM) behaves like a separate computer. It has its own virtual RAM, CPU, storage and network configuration.
+This project demonstrates how network monitoring and intrusion detection can help identify potential security threats.
 
-I also understood the difference between:
+## Project Objectives
 
-- **Host OS:** The main operating system running on my physical computer (macOS).
-- **Guest OS:** The operating system installed inside a virtual machine (for example, Kali Linux).
-- **Virtualization Software:** The application that helps create and manage virtual machines (UTM).
+- Understand the working of an Intrusion Detection System.
+- Learn Snort installation and configuration.
+- Create a virtual cybersecurity lab.
+- Configure custom Snort detection rules.
+- Detect port scanning activities.
+- Monitor suspicious network traffic.
+- Generate and analyse security alerts.
 
-One important thing I learned is that virtualization is useful for cybersecurity because it allows us to practise different security techniques in an isolated environment without directly affecting our main operating system.
-
-## Practical Work Performed
-
-I started by downloading and installing UTM on my MacBook.
-
-During the setup, I explored the UTM interface and understood how to create a new virtual machine.
-
-The following activities were completed:
-
-1. Studied the basics of virtualization and its applications in cybersecurity.
-2. Downloaded UTM for macOS.
-3. Installed UTM and opened the application.
-4. Explored the available options for creating a new virtual machine.
-5. Went through the different VM configuration settings.
-6. Understood the purpose of allocating RAM, CPU cores and storage to a virtual machine.
-7. Explored the available network configuration options.
-8. Learned why snapshots and backups are useful when experimenting with virtual machines.
-
-## Tools and Technologies Used
+## Tools and Technologies
 
 | Tool | Purpose |
 |---|---|
+| Snort | Intrusion Detection System |
+| Kali Linux | Attacker machine |
+| Metasploitable 2 | Vulnerable target machine |
+| UTM | Virtualization platform |
 | macOS | Host operating system |
-| UTM | Virtual machine management |
-| QEMU | Virtualization and machine emulation backend |
-| Kali Linux | Planned attacker machine |
-| Metasploitable 2 | Planned vulnerable target machine |
+| Nmap | Network scanning and testing |
 
-## Configuration Details
+## Project Architecture
 
-The following environment is being prepared for the upcoming cybersecurity practical sessions.
+The project uses two virtual machines connected through a virtual network.
 
-- Host Operating System: macOS
-- Virtualization Application: UTM
-- Planned Virtual Machines: Kali Linux and Metasploitable 2
-- Network Setup: To be configured during VM creation
+```text
+       KALI LINUX
+        (Attacker)
+            |
+            |
+      Test Network Traffic
+            |
+            |
+        SNORT IDS
+     (Traffic Monitoring)
+            |
+            |
+     METASPLOITABLE 2
+         (Target)
+            |
+            |
+     Alerts and Logs
+```
 
-**Note:** Actual RAM, CPU and storage allocations will be added after configuring the virtual machines.
+Snort monitors the network traffic and compares packets against predefined custom rules. When suspicious traffic matches a rule, an alert is generated.
 
-## Commands and Practical Reference
+## Working Methodology
 
-No Linux terminal commands were required on the first day because the work was focused on installing and understanding the virtualization platform.
+### 1. Virtual Lab Setup
+- Install UTM on macOS.
+- Create a Kali Linux virtual machine.
+- Create a Metasploitable 2 virtual machine.
+- Configure network connectivity between both machines.
 
-The main task was to prepare the environment for future practical exercises.
+### 2. Snort Installation
+- Install Snort in the monitoring environment.
+- Check the Snort installation.
+- Identify the network interface.
+- Configure Snort for traffic monitoring.
 
-## Challenges and Observations
+### 3. Custom Rule Configuration
+Create custom Snort rules to identify suspicious activities, including:
 
-While exploring UTM, I understood that creating a virtual machine requires proper resource allocation.
+- Port scanning attempts.
+- Suspicious connection attempts.
+- Selected exploit-related traffic patterns.
 
-Allocating too much memory or storage to a VM can affect the performance of the host system. Therefore, it is important to choose suitable configurations according to the available system resources.
+### 4. Attack Simulation
+Use Kali Linux to generate controlled test traffic towards Metasploitable 2.
 
-I also learned that network configuration is an important part of cybersecurity labs because virtual machines need to communicate with each other during testing.
+Nmap will be used to perform port scanning within the isolated virtual lab.
 
-## Learning Outcome
+### 5. Intrusion Detection
+Snort monitors the network traffic and checks incoming packets against the configured rules.
 
-By the end of Day 01, I understood the basic concept of virtualization and its importance in cybersecurity.
-I successfully installed UTM and became familiar with its interface and virtual machine creation process.
-This setup will be used in the upcoming days to create a small virtual cybersecurity lab using Kali Linux and Metasploitable 2.
+### 6. Alert Generation
+When a packet matches a configured rule, Snort generates an alert.
 
+The generated alerts and logs are examined to understand the detected activity.
 
-**What went well:**  
-I was able to install UTM and explore its basic features successfully.
+## Detection Capabilities
 
-**What I need to explore further:**  
-I still need to understand VM network configurations and how two virtual machines communicate with each other.
+| Activity | Detection Purpose |
+|---|---|
+| Port Scanning | Identify attempts to discover open ports |
+| Suspicious Connections | Detect traffic matching configured rules |
+| Exploit-Related Traffic | Identify selected suspicious traffic patterns |
+| Alert Logging | Record detected network activities |
 
-**Next day's plan:**  
-Continue setting up the virtual lab and explore Linux operating systems required for cybersecurity practice.
+*Detection capabilities depend on the custom rules configured in Snort.*
+
+## Repository Structure
+
+```text
+Snort-Based-IDS/
+│
+├── README.md
+│
+├── rules/
+│   └── local.rules
+│
+├── screenshots/
+│   ├── virtual-lab.png
+│   ├── snort-setup.png
+│   ├── port-scan.png
+│   └── alert-output.png
+│
+├── logs/
+│   └── README.md
+│
+└── documentation/
+    └── project-report.md
+```
+
+## Expected Results
+
+- Successful Snort configuration.
+- Successful communication between virtual machines.
+- Detection of controlled port-scanning activities.
+- Generation of alerts through custom Snort rules.
+- Analysis of generated security logs.
+
+Actual screenshots and test results will be added after implementation.
+
+## Learning Outcomes
+
+Through this project, I aim to gain practical experience in:
+
+- Network security monitoring.
+- Intrusion Detection Systems.
+- Snort configuration.
+- Custom rule creation.
+- Network scanning.
+- Security alert analysis.
+- Virtual machine networking.
+
+## Limitations
+
+- The project operates within a small virtual lab.
+- Detection depends on the configured Snort rules.
+- The system identifies suspicious activities but does not automatically block them.
+- It does not guarantee detection of every type of cyberattack.
+
+## Future Scope
+
+- Add more custom Snort rules.
+- Test additional attack scenarios.
+- Improve detection capabilities.
+- Analyse more network traffic patterns.
+- Evaluate detection accuracy.
+
+## Ethical Considerations
+
+All experiments are performed in an isolated virtual environment using intentionally vulnerable machines.
+
+This project is developed strictly for educational purposes and authorised cybersecurity testing.
+
+## Conclusion
+
+This project demonstrates the implementation of a Snort-based Intrusion Detection System using Kali Linux and Metasploitable 2.
+
+It provides practical exposure to network traffic monitoring, suspicious activity detection, custom Snort rules and security alert analysis.
+
+## Project Information
+
+- **Project Name:** Snort-Based Intrusion Detection System
+- **Domain:** Cybersecurity / Network Security
+- **IDS Tool:** Snort
+- **Attacker:** Kali Linux
+- **Target:** Metasploitable 2
+- **Virtualization:** UTM
+- **Implementation:** Terminal-Based
+- **Project Status:** Under Development
 
 ---
-
-*Day 01 completed – Building the foundation for my hands-on cybersecurity training.*
+*Developed as part of hands-on cybersecurity training.*
